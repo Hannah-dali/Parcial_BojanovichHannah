@@ -1,0 +1,192 @@
+
+:root {
+    --color-fondo: #fffded;
+    --color-primario: #1c6800;
+    --color-secundario: #f0d41f;
+    --color-terciario: #fc0000;
+    --color-texto: #000000;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.hdb_header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background: linear-gradient(90deg, var(--color-secundario), var(--color-terciario));
+    color: white;
+}
+
+.hdb_header img {
+    width: 64px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.hdb_seccion {
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.hdb_card {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    max-width: 900px;
+    width: 100%;
+}
+
+.hdb_contenido_principal {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 8px;
+}
+
+.hdb_controles {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+}
+
+.hdb_btn {
+    background: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.hdb_boton {
+    /* alias para botones con otro nombre */
+    background: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.hdb_oculto {
+    display: none;
+}
+
+.hdb_game_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 12px auto;
+}
+
+.hdb_timer {
+    background: var(--color-secundario);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.hdb_score {
+    font-weight: 700;
+}
+
+.hdb_pregunta {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.hdb_opciones {
+    display: grid;
+    gap: 10px;
+}
+
+.hdb_opcion {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    background: #fafafa;
+    transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.hdb_opcion:hover {
+    transform: translateY(-3px);
+}
+
+.hdb_opcion.hdb_correct {
+    background: #d4f7d4;
+    border-color: #2ca02c;
+}
+
+.hdb_opcion.hdb_wrong {
+    background: #ffd6d6;
+    border-color: #c20000;
+}
+
+.hdb_game_actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#leaderboard {
+    margin-top: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    .hdb_controles {
+        flex-direction: column;
+    }
+    .hdb_header {
+        padding: 12px;
+    }
+    .hdb_card {
+        padding: 12px;
+    }
+}
+
+@keyframes hdb_pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.hdb_opcion.hdb_correct,
+.hdb_opcion.hdb_wrong {
+    animation: hdb_pulse 0.4s;
+}
+
+
+
